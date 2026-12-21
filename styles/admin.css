@@ -1,0 +1,130 @@
+/* Gaya halaman admin — dilingkupi .hal-admin */
+:root{
+  --accent:#1f5f7a; --accent-d:#174a60; --dark:#15303b; --ink:#23303a;
+  --muted:#5a6570; --line:#dcd7cc; --bg:#f4f1ea; --card:#ffffff; --tint:#e9f1f4;
+  --ok:#1f7a4d; --bad:#b23b3b; --warn:#c9792b;
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif; --mono:'Consolas',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#e8edf0; --muted:#9aa6ae; --line:#2c4350; --bg:#0f2029; --card:#15303b;
+  --tint:#1b3b49; --accent:#4a9ec2; --accent-d:#3d8aac;
+}}
+@media (prefers-reduced-motion:reduce){.hal-admin,.hal-admin *,.hal-admin *::before,.hal-admin *::after{animation:none!important;transition:none!important}}
+.hal-admin,.hal-admin *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.hal-admin{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+.hal-admin .wrap{max-width:1280px;margin:0 auto;padding:16px}
+.hal-admin button{font-family:inherit;cursor:pointer;border:none;border-radius:8px;font-size:14px}
+.hal-admin .btn{background:var(--accent);color:#fff;padding:10px 18px;font-weight:600;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hal-admin .btn:hover{background:var(--accent-d)}
+.hal-admin .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.hal-admin .btn.bahaya{background:var(--bad)}
+.hal-admin .btn.hijau{background:var(--ok)}
+.hal-admin .btn.kecil{padding:6px 12px;min-height:32px;font-size:13px}
+.hal-admin .btn:disabled{opacity:.45;cursor:not-allowed}
+.hal-admin :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hal-admin .hidden,.hal-admin [hidden]{display:none!important}
+.hal-admin .diamond{width:12px;height:12px;background:var(--accent);transform:rotate(45deg);display:inline-block;margin-right:8px;flex:none}
+.hal-admin input,.hal-admin select,.hal-admin textarea{font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.hal-admin input:focus,.hal-admin select:focus,.hal-admin textarea:focus{outline:none;border-color:var(--accent)}
+.hal-admin textarea{min-height:140px;resize:vertical}
+.hal-admin label{display:block;font-size:14px;font-weight:600}
+.hal-admin label>input,.hal-admin label>select,.hal-admin label>textarea{margin-top:6px}
+.hal-admin .mut{color:var(--muted)}
+.hal-admin .kecil{font-size:13px}
+.hal-admin .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
+.hal-admin #login .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;max-width:440px;margin:60px auto;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.hal-admin #login h1{font-size:24px;color:var(--accent);margin-bottom:4px}
+.hal-admin .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;margin-bottom:14px}
+.hal-admin .top b{font-size:17px;display:block}
+.hal-admin .top .mut{color:#b9c9d2}
+.hal-admin .tabs{display:flex;gap:4px;flex-wrap:wrap}
+.hal-admin .tabs button{background:transparent;color:#cfe0e8;padding:8px 14px;font-weight:600}
+.hal-admin .tabs button[aria-selected=true]{background:rgba(255,255,255,.14);color:#fff}
+.hal-admin .top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.hal-admin .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.hal-admin .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hal-admin .stat .v{font-size:30px;font-weight:800;line-height:1.1}
+.hal-admin .stat .k{font-size:13px;color:var(--muted)}
+.hal-admin .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.hal-admin .panel h2{font-size:17px;display:flex;align-items:center;margin-bottom:12px}
+.hal-admin .baris-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hal-admin .pil{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--tint);color:var(--accent);white-space:nowrap}
+.hal-admin .pil.ok{background:rgba(31,122,77,.14);color:var(--ok)}
+.hal-admin .pil.bad{background:rgba(178,59,59,.14);color:var(--bad)}
+.hal-admin .pil.warn{background:rgba(201,121,43,.16);color:var(--warn)}
+.hal-admin .pil.abu{background:var(--line);color:var(--muted)}
+.hal-admin .titik{width:7px;height:7px;border-radius:50%;background:currentColor}
+.hal-admin .kartu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.hal-admin .kartu{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.hal-admin .kartu.waspada{border-color:var(--bad);box-shadow:0 0 0 2px rgba(178,59,59,.25)}
+.hal-admin .kartu .gbr{position:relative;background:#0b1419;aspect-ratio:16/9}
+.hal-admin .kartu .gbr>div{position:absolute;display:grid;place-items:center;color:#7d8e98;font-size:12px;text-align:center}
+.hal-admin .kartu .gbr .lyr{inset:0}
+.hal-admin .kartu .gbr .kam{right:8px;bottom:8px;width:28%;aspect-ratio:4/3;background:#000;border:2px solid #fff;border-radius:6px;overflow:hidden}
+.hal-admin .kartu .gbr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hal-admin .kartu .isi{padding:12px 14px;display:grid;gap:8px}
+.hal-admin .kartu .atas{display:flex;justify-content:space-between;gap:10px}
+.hal-admin .kartu .nama{font-weight:700}
+.hal-admin .kartu .sisa{font-family:var(--mono);font-weight:700;font-size:20px;text-align:right}
+.hal-admin .chips{display:flex;flex-wrap:wrap;gap:5px}
+.hal-admin .aksi{display:flex;gap:6px;flex-wrap:wrap}
+.hal-admin .kosong{padding:40px 16px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
+.hal-admin .dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px}
+.hal-admin td .aksi{flex-wrap:nowrap}
+.hal-admin .alat{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.hal-admin .alat input,.hal-admin .alat select{width:auto;flex:1 1 200px;max-width:320px}
+.hal-admin .scroll{overflow-x:auto}
+.hal-admin table{width:100%;border-collapse:collapse}
+.hal-admin th,.hal-admin td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.hal-admin th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.hal-admin .token{font-family:var(--mono);font-weight:700;letter-spacing:.12em;font-size:15px}
+.hal-admin .nilai{font-size:18px;font-weight:800}
+.hal-admin .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:20px;overflow:auto}
+.hal-admin .modal .box{background:var(--card);border-radius:14px;padding:24px;width:min(1120px,100%);margin:auto}
+.hal-admin .modal .box.sempit{max-width:440px;text-align:center}
+.hal-admin .modal .box.sempit p{color:var(--muted);margin:8px 0 18px}
+.hal-admin .modal .box.sempit .row{display:flex;gap:10px;justify-content:center}
+.hal-admin .dkepala{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
+.hal-admin .dkepala h2{font-size:20px;color:var(--accent)}
+.hal-admin .dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.hal-admin .dgrid h3{font-size:15px;margin-bottom:8px;display:flex;align-items:center}
+.hal-admin .segmen{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.hal-admin .segmen video{width:100%;border-radius:8px;background:#000;margin-top:8px;display:block}
+.hal-admin .tj-list{list-style:none;display:grid;gap:8px;margin:0 0 6px}
+.hal-admin .tj-list li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.hal-admin .tj-list .q{font-weight:600}
+.hal-admin .tj-list .segmen{margin:0;padding:8px;border-style:dashed}
+.hal-admin .beri-nilai{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.hal-admin .beri-nilai label{flex:0 1 200px}
+.hal-admin .angka{font-size:28px!important;font-weight:800;text-align:center;padding:8px 10px!important}
+.hal-admin .btn-nilai{background:transparent;border:1.5px dashed var(--line);border-radius:8px;padding:4px 10px;min-height:36px;font-weight:800;color:var(--ink);cursor:pointer}
+.hal-admin .btn-nilai:hover{border-color:var(--accent)}
+.hal-admin .btn-nilai.kosong{font-weight:600;font-size:13px;color:var(--accent)}
+.hal-admin .akhir{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:10px;padding:12px 14px;margin:10px 0}
+.hal-admin .akhir b{font-size:28px;color:var(--accent)}
+.hal-admin .foto-list{display:grid;gap:8px;max-height:70vh;overflow:auto}
+.hal-admin .foto{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;background:rgba(178,59,59,.08);border-radius:10px;padding:8px}
+.hal-admin .foto img{width:110px;border-radius:6px;display:block;cursor:zoom-in}
+.hal-admin .foto b{font-size:13.5px;color:var(--bad);display:block}
+.hal-admin .foto span{font-size:12px;color:var(--muted)}
+.hal-admin #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:60;display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.hal-admin #zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.hal-admin .pengaturan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.hal-admin .cek{display:flex;gap:10px;align-items:center;font-weight:600}
+.hal-admin .cek input{width:20px;height:20px}
+.hal-admin #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:70;max-width:calc(100vw - 24px)}
+.hal-admin #cetak{display:none}
+@media print{.hal-admin>*:not(#cetak){display:none!important}
+.hal-admin #cetak{display:grid!important;grid-template-columns:repeat(2,1fr);gap:10px}
+.hal-admin .slip{border:1.5px dashed #888;border-radius:8px;padding:12px;break-inside:avoid;color:#000}
+.hal-admin .slip .token{font-size:24px}
+
+}
+@media (max-width:900px){.hal-admin .stats{grid-template-columns:repeat(2,1fr)}
+.hal-admin .dua,.hal-admin .dgrid,.hal-admin .pengaturan{grid-template-columns:1fr}}
+@media (max-width:600px){.hal-admin .tbl thead{display:none}
+.hal-admin .tbl tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+.hal-admin .tbl td{border:0;padding:3px 0}}
+.hal-admin button.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600}
+
+

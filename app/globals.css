@@ -1,0 +1,12 @@
+:root{
+  --accent:#1f5f7a; --accent-d:#174a60; --dark:#15303b; --ink:#23303a;
+  --muted:#5a6570; --line:#dcd7cc; --bg:#f4f1ea; --card:#ffffff; --tint:#e9f1f4;
+  --ok:#1f7a4d; --bad:#b23b3b; --warn:#c9792b;
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif; --mono:'Consolas',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#e8edf0; --muted:#9aa6ae; --line:#2c4350; --bg:#0f2029; --card:#15303b;
+  --tint:#1b3b49; --accent:#4a9ec2; --accent-d:#3d8aac;
+}}
+html,body{margin:0;padding:0;background:var(--bg)}
+.hal-peserta,.hal-admin{min-height:100vh}
